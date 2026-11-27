@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright statistics</title>
+<meta name="description" content="Bright – statistics for a data-driven life science. Every analysis ends in a figure you can publish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a product page for scientists: calm, exact, confident; no marketing gloss
+   IDEA   a journal figure plate – the program's real figures shown as panels A–D with a proper legend, every screenshot captioned like a figure
+   PICTURE the real program, large, then a plate of four figures made in it (live SVG, not pictures of pictures)
+   COLOUR white ground, ink #17211f, Bright mint #3dbfa5 and deep teal #0f766e, yellow #f2c14e as the single accent; one deep-teal band
+   TYPE   Manrope 800 for titles only, Source Sans 3 for reading text
+   LAYOUT title and lede across the top, the program full width beneath; plate as justified rows; features as text beside cropped screens; phone: stacked */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0e1615);--ink:light-dark(#17211f,#e6eeec);--ink2:light-dark(#53615e,#a7b5b1);--line:light-dark(#e2e8e6,#24312e);--mint:#3dbfa5;--teal:light-dark(#0f766e,#62d4bc);--deep:#0b4f4a;--soft:light-dark(#eaf6f2,#122220);--sun:#f2c14e;--paper:light-dark(#ffffff,#f7faf9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--teal)}
+h1,h2,h3{font-family:Manrope,"Source Sans 3",system-ui,sans-serif;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,84px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,112px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px Manrope,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;letter-spacing:-.02em}
+.logo{width:32px;height:32px;border-radius:9px;background:#0f766e;display:grid;place-items:center}
+nav a.l{color:var(--ink2);text-decoration:none;font-weight:600;font-size:16px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;border:1.5px solid transparent;transition:background .15s,border-color .15s}
+.btn.p{background:#0f766e;color:#fff}
+.btn.p:hover{background:#0b5f58}
+.btn.s{border-color:var(--line);color:var(--ink)}
+.btn.s:hover{border-color:var(--ink2)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav .btn{min-height:40px;padding:0 16px;font-size:16px}
+.hero{padding-bottom:clamp(28px,4vw,48px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.kick{font:700 18px Manrope,sans-serif;color:var(--teal);margin-bottom:14px;letter-spacing:-.01em}
+.lede{font-size:clamp(18px,1.5vw,21px);color:var(--ink2);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.meta{margin-top:14px;font-size:15px;color:var(--ink2)}
+.tag{display:inline-block;background:var(--sun);color:#2a2100;font-weight:700;font-size:13px;line-height:1;padding:5px 9px;border-radius:6px;margin-right:8px}
+.stage{background:linear-gradient(var(--bg) 0,var(--bg) 18%,var(--soft) 18%);padding:0 max(5vw,16px) clamp(40px,6vw,88px)}
+.shot{margin:0 auto;max-width:1240px}
+.frame{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(15,48,44,.12),0 24px 48px -28px rgba(11,79,74,.5)}
+.frame img{width:100%}
+figure{margin:0}
+figcaption{font-size:15px;line-height:1.5;color:var(--ink2);margin-top:14px;max-width:64em}
+figcaption b{color:var(--ink);font-weight:700}
+.plate{display:grid;gap:10px;margin-top:36px}
+.prow{display:flex;gap:10px;flex-wrap:wrap}
+.panel{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:30px 14px 12px;flex:var(--ar) 1 0;min-width:260px}
+.panel img{width:100%}
+.panel b{position:absolute;left:12px;top:5px;font:700 21px Arial,Helvetica,sans-serif;color:#17211f}
+.legend{margin-top:18px;font-size:16px;color:var(--ink2);max-width:72em}
+.legend b{color:var(--ink)}
+.feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(36px,5vw,72px);border-top:1px solid var(--line)}
+.feat:first-child{border-top:0}
+.feat.r{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+.feat.r .txt{order:2}
+.feat h2{font-size:clamp(26px,2.6vw,36px)}
+.feat .txt p{color:var(--ink2);margin-top:14px}
+.feat dl{margin:22px 0 0;display:grid;gap:12px}
+.feat dt{font-weight:700}
+.feat dd{margin:2px 0 0;color:var(--ink2);font-size:16px}
+.tray{background:var(--soft);border-radius:16px;padding:clamp(14px,2.4vw,32px)}
+.tray.narrow .frame{max-width:660px;margin:0 auto}
+.dark{background:var(--deep);color:#e3f2ee}
+.dark h2{color:#fff}
+.dark .lede{color:#b3d8cf}
+.cat{columns:4 240px;column-gap:clamp(20px,3vw,44px);margin-top:40px}
+.cat section{break-inside:avoid;margin-bottom:26px}
+.cat h3{font:700 15px "Source Sans 3",sans-serif;letter-spacing:0;color:var(--sun);margin:0 0 6px}
+.cat ul{margin:0;padding:0;list-style:none}
+.cat li{font-size:16px;line-height:1.4;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.methods{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+.methods dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);border-top:2px solid var(--ink)}
+.methods dt,.methods dd{margin:0;padding:18px 0;border-bottom:1px solid var(--line)}
+.methods dt{font-weight:700;padding-right:20px}
+.methods dd{color:var(--ink2)}
+.dl{background:var(--soft)}
+.dlbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start}
+.steps{margin:22px 0 0;padding-left:22px;color:var(--ink2)}
+.steps li{margin-bottom:8px}
+.steps b{color:var(--ink)}
+.files{border-top:2px solid var(--ink)}
+.file{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.file div{flex:1 1 220px}
+.file strong{display:block;font-size:19px}
+.file span{color:var(--ink2);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:28px max(5vw,16px);font-size:15px;color:var(--ink2)}
+footer .wrap>span:first-child{margin-right:auto}
+code{font-size:.9em}
+@media(max-width:900px){.hero .top,.dlbox,.methods{grid-template-columns:minmax(0,1fr)}.feat,.feat.r{grid-template-columns:minmax(0,1fr)}.feat.r .txt{order:0}}
+@media(max-width:600px){body{font-size:17px}nav a.l{display:none}.cta .btn{flex:1 1 100%}.methods dl{grid-template-columns:minmax(0,1fr)}.methods dt{border-bottom:0;padding-bottom:2px}.methods dd{padding-top:0}.panel{min-width:100%}.cat{columns:2;column-gap:18px}.cat li{font-size:14.5px;padding:3px 0}.cat h3{font-size:14px}.cat section{margin-bottom:20px}footer a{display:inline-block;padding:10px 0}.zoomhint{display:inline-flex}}
+.frame img{cursor:zoom-in}
+.free{font-size:18px;margin:6px 0 14px}.free b{color:var(--teal)}
+.os{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:8px}
+.os li{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink2)}
+.os li b{min-width:76px;color:var(--ink2)}
+.os li.on{border-color:var(--teal);color:var(--ink)}.os li.on b{color:var(--teal)}
+.os li:not(.on) span{font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.zoomhint{display:none;align-items:center;gap:6px;font-size:13px;color:var(--ink2);margin-top:8px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,20,18,.94);display:none;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.lb.on{display:block}
+.lb img{display:block;width:auto;max-width:none;height:auto;margin:0}
+@media(min-width:601px){.lb img{max-width:min(96vw,1800px);margin:4vh auto}}
+@media(max-width:600px){.lb img{width:220vw;max-width:1700px}}
+.lb button{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+body.lbopen{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.shot{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+</style>
+<meta property="og:title" content="Bright – statistics for a data-driven life science">
+<meta property="og:description" content="Free desktop statistics for biologists: t-tests to survival and omics, with journal-ready figures. Works offline.">
+<meta property="og:image" content="https://matyasbukva.github.io/bright/img/ui-hero.webp">
+<meta property="og:url" content="https://matyasbukva.github.io/bright/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230f766e'/%3E%3Crect x='3.5' y='9' width='2.4' height='4' rx='.8' fill='%23fff'/%3E%3Crect x='6.8' y='6' width='2.4' height='7' rx='.8' fill='%23fff'/%3E%3Crect x='10.1' y='3' width='2.4' height='10' rx='.8' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="logo"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="9" width="3" height="5" rx="1" fill="#fff"/><rect x="6.5" y="5" width="3" height="9" rx="1" fill="#fff"/><rect x="11" y="2" width="3" height="12" rx="1" fill="#fff"/></svg></span>Bright</a>
+  <a class="l" href="#figures">Figures</a><a class="l" href="#workflow">Workflow</a><a class="l" href="#analyses">Analyses</a><a class="l" href="#methods">Methods</a>
+  <a class="btn p" href="#download">Download</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap top">
+  <div><p class="kick">Bright statistics</p><h1>For a data-driven life science.</h1></div>
+  <div>
+    <p class="lede">A desktop program for the analyses biologists run every week – t-tests and ANOVA, dose–response, ELISA standard curves, survival, differential expression – where every result comes with a figure ready for the journal.</p>
+    <div class="cta"><a class="btn p" data-dl="exe" href="https://github.com/matyasbukva/bright-releases/releases/download/v0.9.3/Bright-0_9_3-Setup-x64.exe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download for Windows</a><a class="btn s" href="#figures">See the figures</a></div>
+    <p class="meta"><span class="tag">Free, forever</span><span class="ver">Beta 0.9.3</span> · Windows now, macOS and Linux in development · works offline</p>
+  </div>
+</div></header>
+
+<div class="stage"><figure class="shot">
+  <div class="frame"><img src="img/ui-hero.webp" width="2400" height="1433" alt="Bright's figure composer with two panels: a box plot of CD63 by group with Tukey post hoc brackets, and a scatter plot of CD81 against CD63 with a regression line"></div>
+  <figcaption><b>Figure 1.</b> Two plots made in the plot builder from an ANOVA and a correlation, composed into one figure: <b>A</b>, box plot with the Tukey post hoc p-values as brackets; <b>B</b>, Pearson correlation with its regression line and 95% band. Example data.<span class="zoomhint">Tap the image to enlarge, then swipe.</span></figcaption>
+</figure></div>
+
+<section class="band" id="figures"><div class="wrap">
+  <h2>Made in Bright, ready for the journal</h2>
+  <div class="plate">
+    <div class="prow">
+      <div class="panel" style="--ar:1.0"><b>A</b><img src="img/fig-violin.svg" width="339" height="340" alt="Violin and box plot of CD63 by group and sex"></div>
+      <div class="panel" style="--ar:1.44"><b>B</b><img src="img/fig-scatter.svg" width="491" height="340" alt="Scatter plot of CD81 against CD63 with a regression line and 95% band for each of three groups"></div>
+    </div>
+    <div class="prow">
+      <div class="panel" style="--ar:1.35"><b>C</b><img src="img/fig-km.svg" width="640" height="474" alt="Kaplan–Meier curves of two arms with confidence bands and a number-at-risk table"></div>
+      <div class="panel" style="--ar:1.37"><b>D</b><img src="img/fig-dr.svg" width="491" height="359" alt="Four-parameter dose–response curves of three compounds"></div>
+    </div>
+  </div>
+  <p class="legend"><b>Figure 2.</b> Four figures as Bright draws them in its Bright style, without further editing. <b>A</b>, violin and box plot with every observation shown. <b>B</b>, scatter plot from the plot builder with a regression line and 95% band for each group. <b>C</b>, Kaplan–Meier estimate with 95% bands, log-rank test and number at risk. <b>D</b>, four-parameter logistic fits of a viability assay on a log dose scale. Each exports to 300 dpi PNG or TIFF, or to SVG. Example data.</p>
+</div></section>
+
+<section class="band" id="workflow" style="padding-top:0"><div class="wrap">
+  <div class="feat">
+    <div class="txt"><h2>One document for the whole study</h2>
+      <p>Every analysis lands in a single results page, in the order you ran it. Write headings and text between the tables, attach a note to any result, add captions – it reads like a draft of the paper.</p>
+      <dl><div><dt>Tables</dt><dd>APA style, with effect sizes, assumption checks and post hoc tests.</dd></div><div><dt>Export</dt><dd>Word with a methods section and references, HTML, or print to PDF.</dd></div></dl></div>
+    <figure class="tray"><div class="frame"><img src="img/ui-results.webp" width="1930" height="1742" alt="The results page with a heading, a short text, a note on an ANOVA and its tables"></div><figcaption><b>Figure 3.</b> The results page: a heading and text, an ANOVA with a note, its descriptives and Tukey comparisons.<span class="zoomhint">Tap the image to enlarge, then swipe.</span></figcaption></figure>
+  </div>
+  <div class="feat r">
+    <div class="txt"><h2>Every version of your data, on one map</h2>
+      <p>Removing outliers or saving a filter never overwrites the data. Bright makes a new dataset as a child of the original, copies your analyses to it and runs them again – so the results with and without the outliers sit side by side.</p>
+      <dl><div><dt>Traceable</dt><dd>Each arrow says what was done: which rows, by which rule.</dd></div><div><dt>Reproducible</dt><dd>An R script that repeats the analyses, and a fingerprint of the exact data behind every result.</dd></div></dl></div>
+    <figure class="tray"><div class="frame"><img src="img/ui-map.webp" width="1480" height="1110" alt="The data map: a raw dataset with two derived datasets, one without outliers and one with tumour samples only, each carrying the same analyses"></div><figcaption><b>Figure 4.</b> The data map after removing two outliers (Tukey fences by group) and saving a filter. Each dataset carries its own copy of the analyses.<span class="zoomhint">Tap the image to enlarge, then swipe.</span></figcaption></figure>
+  </div>
+  <div class="feat">
+    <div class="txt"><h2>Click the part you want to change</h2>
+      <p>The plot builder works on the figure itself. Click a violin and its width, fill and outline open; click an axis and its title, scale and ticks are in one place.</p>
+      <dl><div><dt>Plot types</dt><dd>Box, violin, bar, dot, paired, histogram and scatter.</dd></div><div><dt>Statistics on the plot</dt><dd>Significance brackets taken from the analysis.</dd></div></dl></div>
+    <figure class="tray"><div class="frame"><img src="img/ui-builder.webp" width="2378" height="994" alt="The plot builder with a violin plot and the violin settings selected"></div><figcaption><b>Figure 5.</b> Plot builder: the violin is selected on the figure, its settings open on the right.<span class="zoomhint">Tap the image to enlarge, then swipe.</span></figcaption></figure>
+  </div>
+  <div class="feat r">
+    <div class="txt"><h2>Edit plot, on every figure</h2>
+      <p>Heat maps, forest plots, survival curves and machine-learning plots have the same button. Each figure type lists its own properties – here the height and line width of the dendrogram.</p>
+      <dl><div><dt>Kept</dt><dd>Edits are saved with the project and survive a re-run of the analysis.</dd></div><div><dt>Undone</dt><dd>One click restores the original figure.</dd></div></dl></div>
+    <figure class="tray"><div class="frame"><img src="img/ui-edit.webp" width="2400" height="1593" alt="The Edit plot window on a clustered heat map with dendrogram settings"></div><figcaption><b>Figure 6.</b> A clustered heat map of proteomics data in the Edit plot window, with live preview.<span class="zoomhint">Tap the image to enlarge, then swipe.</span></figcaption></figure>
+  </div>
+  <div class="feat">
+    <div class="txt"><h2>New variables without code</h2>
+      <p>Choose a function and its placeholders open a list of your variables. Log transforms, z-scores, Box–Cox with an estimated exponent, row means, groups by quantile – checked as you type.</p>
+      <dl><div><dt>Functions</dt><dd>More than 80, in nine groups, each with a one-line explanation.</dd></div><div><dt>Files</dt><dd>CSV, Excel, SPSS and Stata, with value labels and missing-value codes.</dd></div></dl></div>
+    <figure class="tray"><div class="frame"><img src="img/ui-formula.webp" width="2360" height="1261" alt="The formula builder with boxcoxAuto inserted and a list of variables open on its placeholder"></div><figcaption><b>Figure 7.</b> The formula builder: the placeholder of <code>boxcoxAuto</code> is being filled from the variable list.<span class="zoomhint">Tap the image to enlarge, then swipe.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band dark" id="analyses"><div class="wrap">
+  <h2>71 analyses in one program</h2>
+  <p class="lede" style="margin-top:14px">Each has a help page that says when to use it and how the data should look.</p>
+  <div class="cat" id="cat"></div>
+</div></section>
+
+<section class="band" id="methods"><div class="wrap methods">
+  <h2>Numbers you can stand behind</h2>
+  <dl>
+    <dt>Validated</dt><dd>Results are checked against reference values from SciPy, statsmodels, scikit-learn and other established libraries – hundreds of checks that run before every release.</dd>
+    <dt>Local</dt><dd>All calculations run on your computer. Patient data and unpublished results never leave it, and Bright works without a network connection.</dd>
+    <dt>Recoverable</dt><dd>Projects are saved automatically for recovery after a crash.</dd>
+    <dt>Up to date</dt><dd>New versions arrive by themselves, signed, and start the next time Bright opens. The check can be switched off.</dd>
+  </dl>
+</div></section>
+
+<section class="band dl" id="download"><div class="wrap dlbox">
+  <div>
+    <h2>Download Bright</h2>
+    <p class="free"><b>Free, and it stays free.</b> No licence key, no trial period, no paid tier – for you, your lab and your students.</p>
+    <ul class="os" aria-label="Operating systems">
+      <li class="on"><b>Windows</b><span>10 and 11, 64-bit · available now</span></li>
+      <li><b>macOS</b><span>in development</span></li>
+      <li><b>Linux</b><span>in development</span></li>
+    </ul>
+    <ol class="steps">
+      <li><b>Download the installer</b> and run it.</li>
+      <li>If Windows warns that the publisher is unknown, choose <b>More info</b> › <b>Run anyway</b>.</li>
+      <li>Open a CSV, Excel, SPSS or Stata file, or start with a sample dataset from the File menu.</li>
+    </ol>
+  </div>
+  <div class="files">
+    <div class="file"><div><strong>Installer</strong><span data-dl-info="exe">Setup .exe · updates itself</span></div><a class="btn p" data-dl="exe" href="https://github.com/matyasbukva/bright-releases/releases/download/v0.9.3/Bright-0_9_3-Setup-x64.exe">Download .exe</a></div>
+    <div class="file"><div><strong>Portable version</strong><span data-dl-info="zip">A zip that runs without installing</span></div><a class="btn s" data-dl="zip" href="https://github.com/matyasbukva/bright-releases/releases/download/v0.9.3/Bright-0_9_3-win-x64-portable.zip">Download .zip</a></div>
+    <div class="file"><div><strong>All versions</strong><span>Release notes and earlier versions on GitHub</span></div><a class="btn s" href="https://github.com/matyasbukva/bright-releases/releases">Open on GitHub</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Bright © 2026 Bukva Mátyás · Szeged</span>
+  <a href="https://github.com/matyasbukva/bright-releases">GitHub</a>
+  <span>Open-source components: File › About in the program</span>
+</div></footer>
+
+<script>
+{
+  const CAT = [
+    ['Descriptives', ['Descriptive statistics', 'Outlier tests']],
+    ['T-tests', ['One-sample', 'Independent samples', 'Paired samples', 'One variance', 'Equivalence (TOST)']],
+    ['ANOVA', ['ANOVA', 'ANCOVA', 'Repeated measures', 'MANOVA', 'Compare variances']],
+    ['Regression', ['Correlation', 'Linear', 'Logistic', 'Generalized linear', 'Linear mixed', 'Generalized linear mixed', 'Nonlinear', 'Meta-analysis', 'Propensity scores', 'Compare correlations']],
+    ['Lab assays', ['Standard curves (ELISA, RIA)', 'Dose–response', 'qPCR ΔΔCt', 'Growth curves', 'Area under the curve', 'Normalise to control']],
+    ['Omics', ['Differential expression', 'Clustered heat map', 'Enrichment (ORA, GSEA)']],
+    ['Survival', ['Kaplan–Meier', 'Cox regression', 'Parametric (AFT)', 'Competing risks']],
+    ['Frequencies', ['Contingency tables', 'Proportions', 'Goodness of fit', 'Log-linear', 'Poisson rates']],
+    ['Agreement & diagnostics', ['ROC curves', 'Bland–Altman', 'Deming, Passing–Bablok', 'Intraclass correlation']],
+    ['Dimension', ['PCA', 'Exploratory factor', 'Confirmatory factor', 't-SNE and UMAP']],
+    ['Models', ['Structural equations', 'Mediation & moderation', 'Network analysis', 'Reliability (α)']],
+    ['Machine learning', ['Regression', 'Classification', 'Clustering']],
+    ['Time series', ['Descriptives', 'Stationarity', 'ARIMA', 'Spectral density', 'Prophet', 'Predictive analytics']],
+    ['Planning & data', ['Power and sample size', 'Multiple imputation', 'Distribution fitting']],
+    ['Figures', ['Plot builder', 'Quick plot', 'Figure composer']]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('cat').innerHTML = CAT.map(([h, l]) => `<section><h3>${esc(h)}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('');
+}
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot"><button type="button" aria-label="Close">✕</button><img alt=""></div>
+<script>
+(() => { const lb = document.getElementById('lb'), im = lb.querySelector('img'), x = lb.querySelector('button'); let last = null;
+  const close = () => { lb.classList.remove('on'); document.body.classList.remove('lbopen'); if (last) last.focus(); };
+  document.querySelectorAll('.frame img').forEach(i => { i.tabIndex = 0; i.setAttribute('role', 'button'); const open = () => { last = i; im.src = i.src; im.alt = i.alt; lb.classList.add('on'); document.body.classList.add('lbopen'); lb.scrollTo(0, 0); x.focus(); };
+    i.addEventListener('click', open); i.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } }); });
+  x.addEventListener('click', close); lb.addEventListener('click', e => { if (e.target === lb) close(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('on')) close(); });
+})();
+</script>
+<script>
+(() => { const pick = { exe: /Setup.*\.exe$/i, zip: /portable.*\.zip$/i };
+  fetch('https://api.github.com/repos/matyasbukva/bright-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : null).then(rel => { if (!rel || !rel.assets) return; const v = String(rel.tag_name || '').replace(/^v/, '');
+      Object.entries(pick).forEach(([k, re]) => { const a = rel.assets.find(x => re.test(x.name)); if (!a) return;
+        document.querySelectorAll(`[data-dl="${k}"]`).forEach(el => { el.href = a.browser_download_url; });
+        const mb = Math.round(a.size / 1048576); document.querySelectorAll(`[data-dl-info="${k}"]`).forEach(el => { el.textContent = (k === 'exe' ? `Version ${v} · ${mb} MB · updates itself` : `Version ${v} · ${mb} MB · runs without installing`); }); });
+      document.querySelectorAll('.meta .ver').forEach(el => { el.textContent = 'Beta ' + v; }); }).catch(() => {});
+})();
+</script>
+</body>
+</html>
