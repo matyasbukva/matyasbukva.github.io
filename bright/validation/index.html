@@ -46,6 +46,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:16px}
 .soft{background:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
 .two .txt p{color:var(--ink2);margin-top:14px}
+.scale{display:grid;gap:0;border-top:2px solid var(--ink)}.sc{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid #cfe3dd}.sc b{font:800 30px/1 Manrope,sans-serif;color:var(--bright);letter-spacing:-.02em}.sc span{color:var(--ink2);font-size:16px}.sc strong{color:var(--ink)}
 .digits{background:#fff;border-radius:14px;padding:clamp(18px,2.6vw,32px);box-shadow:0 0 0 1px rgba(15,48,44,.1)}
 .drow{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
 .drow:last-of-type{border-bottom:0}
@@ -134,9 +135,18 @@ footer .wrap>span:first-child{margin-right:auto}
   <div class="txt">
     <h2>One unit: correct digits</h2>
     <p>Agreement is measured as the number of significant digits that match – the log relative error used in software reviews since McCullough (1998). 15 is everything a computer's double precision holds; a paper reports 3 or 4.</p>
-    <p>The example is the hardest linear problem in NIST's collection: a tenth-degree polynomial whose columns are almost identical.</p>
+    <p><b style="color:var(--ink)">An example.</b> If Bright reports p = 0.0123456<span style="color:var(--py)">789</span> and the reference p = 0.0123456<span style="color:var(--py)">712</span>, they agree to 7 significant digits – counted from the first non-zero digit. In a paper both are p = 0.012.</p>
+    <p>So a smaller number on this page does not mean a visible difference: anything above about 4 digits is identical in every table you will publish.</p>
   </div>
-  <figure class="digits" id="example"></figure>
+  <div>
+    <div class="scale" aria-label="What a number of correct digits means">
+      <div class="sc"><b>15</b><span><strong>Identical.</strong> Everything a computer's double precision can hold. Typical for t-tests, ANOVA, correlation and regression.</span></div>
+      <div class="sc"><b>6–10</b><span><strong>Identical in practice.</strong> Typical for iterative fits – mixed models, curve fitting, ARIMA – where each program stops its search at a slightly different point.</span></div>
+      <div class="sc"><b>3–4</b><span><strong>What a paper reports.</strong> Differences beyond this are invisible in any published table or figure.</span></div>
+    </div>
+    <p class="note" style="margin:22px 0 12px">The hardest linear problem in NIST's collection, a tenth-degree polynomial whose columns are almost identical:</p>
+    <figure class="digits" id="example"></figure>
+  </div>
 </div></section>
 
 <section class="band" id="nist"><div class="wrap">
@@ -145,7 +155,7 @@ footer .wrap>span:first-child{margin-right:auto}
     <div class="txt"><p style="margin-top:0">NIST's Statistical Reference Datasets were built to expose numerical weaknesses in statistical software. Their certified values were computed with 500-digit arithmetic. Bright runs each one through the same analysis a user would – Descriptives, ANOVA, Linear or Nonlinear regression – and compares every reported number. The same data were run through NumPy, statsmodels and SciPy with their default settings.</p></div>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="legend" id="legend"><span><i class="lg-b"></i>Bright</span><span><i class="lg-p"></i><span id="pyname">Python library</span></span><span id="lgc"><i class="lg-c"></i>best possible in double precision</span></div>
+  <div class="legend" id="legend"><span><i class="lg-b"></i>Bright</span><span><i class="lg-p"></i><span id="pyname">Python library</span></span><span id="lgc"><i class="lg-c"></i>best possible in double precision</span><span><i style="width:14px;height:12px;background:#fbf3e4;border:1px solid #ecd9b4"></i>0–4 digits: what a paper reports</span></div>
   <div class="chart" id="chart"><div class="tip" id="tip" role="status"></div></div>
   <p class="note" id="cnote"></p>
   <button class="toggle" id="ttoggle" aria-expanded="false">Show as a table</button>
@@ -155,7 +165,7 @@ footer .wrap>span:first-child{margin-right:auto}
 <section class="band soft" id="libraries"><div class="wrap">
   <div class="two">
     <div class="txt"><h2>Same results as the reference libraries</h2></div>
-    <div class="txt"><p style="margin-top:0">For each area, Bright's output is compared with an independent implementation on the same data: whole analyses as they appear in the results, and the engines behind them. Closed-form statistics agree to 13–15 digits, the limit of the arithmetic. Iterative fits – mixed models, dose–response curves, ARIMA, Prophet – agree as far as the reference program's own convergence tolerance allows, still well beyond any digit a paper reports.</p></div>
+    <div class="txt"><p style="margin-top:0">For each area, Bright's output is compared with an independent implementation on the same data: whole analyses as they appear in the results, and the engines behind them. Closed-form statistics agree to 13–15 digits, the limit of the arithmetic. Iterative fits – mixed models, dose–response curves, ARIMA, Prophet – agree as far as the reference program's own convergence tolerance allows, still well beyond any digit a paper reports.</p><p>The bar and the number on each line give the weakest agreement in that area: “≥ 8” means every compared result matches in at least its first 8 significant digits.</p></div>
   </div>
   <div id="areas"></div>
 </div></section>
@@ -216,6 +226,7 @@ function draw() {
   const rows = N.filter(r => r.cat === cur), cfg = CAT[cur], el = $('#chart'), W = Math.max(320, el.clientWidth), small = W < 560;
   const L = small ? 112 : 190, R = 46, rh = 32, top = 50, H = top + rows.length * rh + 8, x = v => L + (Math.max(0, Math.min(cfg.max, v)) / cfg.max) * (W - L - R);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.t)}: correct digits of Bright and ${esc(cfg.py)} on ${rows.length} NIST datasets">`;
+  s += `<rect x="${x(0)}" y="${top - 6}" width="${x(4) - x(0)}" height="${H - top + 6}" fill="#fbf3e4"/><text x="${x(0) + 6}" y="16" font-size="13" fill="#8a5a12">← what a paper reports</text>`;
   for (let t = 0; t <= cfg.max; t += (cfg.max === 15 ? 5 : cfg.max === 11 ? 1 : 5)) { if (cfg.max === 11 && t % 2 && t !== 11) continue; s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${H}" stroke="var(--grid)" stroke-width="1"/><text x="${x(t)}" y="${top - 14}" text-anchor="middle" font-size="13" fill="var(--ink2)">${t}</text>`; }
   s += `<text x="${W - R}" y="16" text-anchor="end" font-size="13" fill="var(--ink2)">correct significant digits →</text>`;
   rows.forEach((r, i) => { const y = top + i * rh + rh / 2, v = rowVal(r);
